@@ -199,7 +199,7 @@ typedef struct PGAA_ParserCtx
 
 Пользовательский интерфейс движка состоит из трёх функций:
 
-- `pgaa_prepare_predicate` выполняет подготовку предиката и формирует объект `PGAA_Predicate`.
+- `pgaa_prepare_predicate` выполняет подготовку предиката и формирует объект `PGAA_ParserCtx`.
 - `pgaa_execute_predicate` применяет подготовленный предикат к переданному значению и возвращает результат проверки.
 - `pgaa_free_predicate` освобождает память и другие ресурсы, принадлежащие подготовленному предикату.
 
@@ -732,10 +732,10 @@ typedef struct PGAA_ParserCtx
 ### `PGAA_ParserCtx* pgaa_prepare_predicate(Datum predicate_text)`
 * Выполняет лексический анализ, синтаксический разбор и преобразование констант предиката; Контекст предиката.
 
-### `bool pgaa_execute_predicate(PGAA_Predicate* predicate, Datum element, Oid target_oid, Oid collid)`
+### `bool pgaa_execute_predicate(PGAA_ParserCtx* predicate, Datum element, Oid target_oid, Oid collid)`
 * Вычисляет подготовленный предикат для одного элемента массива.
 
-### `void pgaa_free_predicate(PGAA_Predicate* predicate)`
+### `void pgaa_free_predicate(PGAA_ParserCtx* predicate)`
 * Освобождает память, выделенную под константы предиката.
 
 ### `Numeric pgaa_uint64_get_numeric(uint64 num)`
