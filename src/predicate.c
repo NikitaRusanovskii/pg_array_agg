@@ -2,6 +2,7 @@
 #include "fmgr.h"
 #include "utils/elog.h"
 #include "utils/memutils.h"
+#include "catalog/pg_type_d.h"
 #if PG_VERSION_NUM >= 160000
 #include "varatt.h"
 #endif
@@ -103,7 +104,6 @@ dfs_execute(PGAA_ASTNode * node, Datum element, Oid toid, Oid collid, MemoryCont
                 errmsg("dfs_execute: bad ast") \
             ); pg_unreachable(); } \
             return BoolGetDatum(pgaa_cmp_op(toid, left_res, right_res, collid) op 0); } while(0)
-
 	Datum		left_res = (Datum) 0;
 	Datum		right_res = (Datum) 0;
 	MemoryContext old_ctx;
@@ -138,7 +138,7 @@ dfs_execute(PGAA_ASTNode * node, Datum element, Oid toid, Oid collid, MemoryCont
 		case T_NEQ:
 			UNI_CMP_OP(!=);
 		case T_GR:
-			UNI_CMP_OP(>);
+			UNI_CMP_OP(>);	
 		case T_GRE:
 			UNI_CMP_OP(>=);
 		case T_LE:
