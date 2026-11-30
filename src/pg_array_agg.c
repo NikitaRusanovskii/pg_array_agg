@@ -454,12 +454,10 @@ array_count_if(PG_FUNCTION_ARGS)
 	PGAA_ParserCtx *predicate_ctx;
 
 	arr = PG_GETARG_ARRAYTYPE_P(0);
-
-	func_arg_check("array_count_if", ARR_NDIM(arr), arr->elemtype, pgaa_pred_allowed_types, pgaa_pred_allowed_types_len());
+	elemtype = arr->elemtype;
+	func_arg_check("array_count_if", ARR_NDIM(arr), elemtype, pgaa_pred_allowed_types, pgaa_pred_allowed_types_len());
 
 	predicate = PointerGetDatum(PG_GETARG_TEXT_P(1));
-
-	elemtype = arr->elemtype;
 	result = 0;
 	iterator = array_create_iterator(arr, 0, NULL);
 

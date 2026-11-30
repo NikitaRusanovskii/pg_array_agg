@@ -138,7 +138,7 @@ dfs_execute(PGAA_ASTNode * node, Datum element, Oid toid, Oid collid, MemoryCont
 		case T_NEQ:
 			UNI_CMP_OP(!=);
 		case T_GR:
-			UNI_CMP_OP(>);	
+			UNI_CMP_OP(>);
 		case T_GRE:
 			UNI_CMP_OP(>=);
 		case T_LE:
@@ -205,6 +205,7 @@ pgaa_execute_predicate(PGAA_ParserCtx * ctx, Datum element, Oid target_oid, Oid 
 	MemoryContextReset(ctx->execution_ctx);
 	return result;
 }
+
 void
 pgaa_free_predicate(PGAA_ParserCtx * ctx)
 {

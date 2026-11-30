@@ -1,0 +1,403 @@
+-- ARRAY_PRODUCT
+SELECT array_product('{}'::int[]); -- 1
+ array_product 
+---------------
+             1
+(1 row)
+
+-- ARRAY_SUM
+SELECT array_sum('{}'::int[]); -- 0
+ array_sum 
+-----------
+         0
+(1 row)
+
+-- ARRAY_AVG
+SELECT array_avg('{}'::int[]); -- NULL
+ array_avg 
+-----------
+          
+(1 row)
+
+-- ARRAY_MAX
+SELECT array_max('{}'::int[]); -- NULL
+ array_max 
+-----------
+          
+(1 row)
+
+-- ARRAY_MIN
+SELECT array_min('{}'::int[]); -- NULL
+ array_min 
+-----------
+          
+(1 row)
+
+-- ARRAY_COUNT
+SELECT array_count('{}'::int[], 13); -- NULL
+ array_count 
+-------------
+           0
+(1 row)
+
+-- Всегда 0:
+-- ARRAY_COUNT_IF
+SELECT array_count_if('{}'::int[], 'x > 13');
+ array_count_if 
+----------------
+              0
+(1 row)
+
+SELECT array_count_if('{}'::int[], 'x < 13');
+ array_count_if 
+----------------
+              0
+(1 row)
+
+SELECT array_count_if('{}'::int[], 'x <= 13');
+ array_count_if 
+----------------
+              0
+(1 row)
+
+SELECT array_count_if('{}'::int[], 'x >= 13');
+ array_count_if 
+----------------
+              0
+(1 row)
+
+SELECT array_count_if('{}'::int[], 'x = 13');
+ array_count_if 
+----------------
+              0
+(1 row)
+
+SELECT array_count_if('{}'::int[], 'x != 13');
+ array_count_if 
+----------------
+              0
+(1 row)
+
+SELECT array_count_if('{}'::int[], 'x %13 = 0');
+ array_count_if 
+----------------
+              0
+(1 row)
+
+SELECT array_count_if('{}'::int[], 'x == 13');
+ array_count_if 
+----------------
+              0
+(1 row)
+
+SELECT array_count_if('{}'::int[], 'x % 13 == 0');
+ array_count_if 
+----------------
+              0
+(1 row)
+
+SELECT array_count_if('{}'::int[], '');
+ array_count_if 
+----------------
+              0
+(1 row)
+
+-- Всегда t:
+-- ARRAY_ALL
+SELECT array_all('{}'::int[], 'x > 13');
+ array_all 
+-----------
+ t
+(1 row)
+
+SELECT array_all('{}'::int[], 'x < 13');
+ array_all 
+-----------
+ t
+(1 row)
+
+SELECT array_all('{}'::int[], 'x <= 13');
+ array_all 
+-----------
+ t
+(1 row)
+
+SELECT array_all('{}'::int[], 'x >= 13');
+ array_all 
+-----------
+ t
+(1 row)
+
+SELECT array_all('{}'::int[], 'x = 13');
+ array_all 
+-----------
+ t
+(1 row)
+
+SELECT array_all('{}'::int[], 'x != 13');
+ array_all 
+-----------
+ t
+(1 row)
+
+SELECT array_all('{}'::int[], 'x %13 = 0');
+ array_all 
+-----------
+ t
+(1 row)
+
+SELECT array_all('{}'::int[], 'x == 13');
+ array_all 
+-----------
+ t
+(1 row)
+
+SELECT array_all('{}'::int[], 'x % 13 == 0');
+ array_all 
+-----------
+ t
+(1 row)
+
+SELECT array_all('{}'::int[], '');
+ array_all 
+-----------
+ t
+(1 row)
+
+-- Всегда f:
+-- ARRAY_ANY
+SELECT array_any('{}'::int[], 'x > 13');
+ array_any 
+-----------
+ f
+(1 row)
+
+SELECT array_any('{}'::int[], 'x < 13');
+ array_any 
+-----------
+ f
+(1 row)
+
+SELECT array_any('{}'::int[], 'x <= 13');
+ array_any 
+-----------
+ f
+(1 row)
+
+SELECT array_any('{}'::int[], 'x >= 13');
+ array_any 
+-----------
+ f
+(1 row)
+
+SELECT array_any('{}'::int[], 'x = 13');
+ array_any 
+-----------
+ f
+(1 row)
+
+SELECT array_any('{}'::int[], 'x != 13');
+ array_any 
+-----------
+ f
+(1 row)
+
+SELECT array_any('{}'::int[], 'x %13 = 0');
+ array_any 
+-----------
+ f
+(1 row)
+
+SELECT array_any('{}'::int[], 'x == 13');
+ array_any 
+-----------
+ f
+(1 row)
+
+SELECT array_any('{}'::int[], 'x % 13 == 0');
+ array_any 
+-----------
+ f
+(1 row)
+
+SELECT array_any('{}'::int[], '');
+ array_any 
+-----------
+ f
+(1 row)
+
+-- Всегда t:
+-- ARRAY_NONE
+SELECT array_none('{}'::int[], 'x > 13');
+ array_none 
+------------
+ t
+(1 row)
+
+SELECT array_none('{}'::int[], 'x < 13');
+ array_none 
+------------
+ t
+(1 row)
+
+SELECT array_none('{}'::int[], 'x <= 13');
+ array_none 
+------------
+ t
+(1 row)
+
+SELECT array_none('{}'::int[], 'x >= 13');
+ array_none 
+------------
+ t
+(1 row)
+
+SELECT array_none('{}'::int[], 'x = 13');
+ array_none 
+------------
+ t
+(1 row)
+
+SELECT array_none('{}'::int[], 'x != 13');
+ array_none 
+------------
+ t
+(1 row)
+
+SELECT array_none('{}'::int[], 'x %13 = 0');
+ array_none 
+------------
+ t
+(1 row)
+
+SELECT array_none('{}'::int[], 'x == 13');
+ array_none 
+------------
+ t
+(1 row)
+
+SELECT array_none('{}'::int[], 'x % 13 == 0');
+ array_none 
+------------
+ t
+(1 row)
+
+SELECT array_none('{}'::int[], '');
+ array_none 
+------------
+ t
+(1 row)
+
+-- Пустой массив + ошибка в предикате
+SELECT array_count_if('{}'::int[], '% 3 = 0');
+ERROR:  predicate parser: syntax error
+SELECT array_all('{}'::int[], '% 3 = 0');
+ERROR:  predicate parser: syntax error
+SELECT array_none('{}'::int[], '% 3 = 0');
+ERROR:  predicate parser: syntax error
+SELECT array_any('{}'::int[], '% 3 = 0');
+ERROR:  predicate parser: syntax error
+SELECT array_count_if('{}'::int[], 'x % 0 = 0');
+ array_count_if 
+----------------
+              0
+(1 row)
+
+SELECT array_all('{}'::int[], 'x % 0 = 0');
+ array_all 
+-----------
+ t
+(1 row)
+
+SELECT array_none('{}'::int[], 'x % 0 = 0');
+ array_none 
+------------
+ t
+(1 row)
+
+SELECT array_any('{}'::int[], 'x % 0 = 0');
+ array_any 
+-----------
+ f
+(1 row)
+
+SELECT array_count_if(ARRAY[NULL], 'x % 0 = 0');
+ array_count_if 
+----------------
+              0
+(1 row)
+
+SELECT array_all(ARRAY[NULL], 'x % 0 = 0');
+ array_all 
+-----------
+ t
+(1 row)
+
+SELECT array_none(ARRAY[NULL], 'x % 0 = 0');
+ array_none 
+------------
+ t
+(1 row)
+
+SELECT array_any(ARRAY[NULL], 'x % 0 = 0');
+ array_any 
+-----------
+ f
+(1 row)
+
+SELECT array_count_if('{}'::int[], '0');
+ERROR:  predicate parser: syntax error
+SELECT array_all('{}'::int[], '0');
+ERROR:  predicate parser: syntax error
+SELECT array_none('{}'::int[], '0');
+ERROR:  predicate parser: syntax error
+SELECT array_any('{}'::int[], '0');
+ERROR:  predicate parser: syntax error
+SELECT array_count_if('{}'::int[], 'x % %');
+ERROR:  predicate parser: syntax error
+SELECT array_all('{}'::int[], 'x % %');
+ERROR:  predicate parser: syntax error
+SELECT array_none('{}'::int[], 'x % %');
+ERROR:  predicate parser: syntax error
+SELECT array_any('{}'::int[], 'x % %');
+ERROR:  predicate parser: syntax error
+SELECT array_count_if('{}'::int[], 'x % 3z');
+ERROR:  predicate parser: syntax error
+SELECT array_all('{}'::int[], 'x % 3z');
+ERROR:  predicate parser: syntax error
+SELECT array_none('{}'::int[], 'x % 3z');
+ERROR:  predicate parser: syntax error
+SELECT array_any('{}'::int[], 'x % 3z');
+ERROR:  predicate parser: syntax error
+SELECT array_count_if('{}'::int[], 'x % 3 = 3a');
+ERROR:  predicate parser: syntax error
+SELECT array_all('{}'::int[], 'x % 3 = >');
+ERROR:  predicate parser: syntax error
+SELECT array_none('{}'::int[], 'x % 3 = %');
+ERROR:  predicate parser: syntax error
+SELECT array_any('{}'::int[], 'x % x = x');
+ERROR:  predicate parser: syntax error
+SELECT array_count_if('{}'::int[], 'x % 3 = x');
+ERROR:  predicate parser: syntax error
+SELECT array_all('{}'::int[], 'x % 3 = x');
+ERROR:  predicate parser: syntax error
+SELECT array_none('{}'::int[], 'x % 3 = x');
+ERROR:  predicate parser: syntax error
+SELECT array_any('{}'::int[], 'x % 3 = x');
+ERROR:  predicate parser: syntax error
+SELECT array_count_if('{}'::int[], '3 % 3 = x');
+ERROR:  predicate parser: syntax error
+SELECT array_all('{}'::int[], '3 % 3 = x');
+ERROR:  predicate parser: syntax error
+SELECT array_none('{}'::int[], '3 % 3 = x');
+ERROR:  predicate parser: syntax error
+SELECT array_any('{}'::int[], '3 % 3 = x');
+ERROR:  predicate parser: syntax error
+SELECT array_count_if(ARRAY['>']::text[], 'x = >');
+ERROR:  predicate parser: syntax error
+SELECT array_all(ARRAY['>']::text[], 'x = >');
+ERROR:  predicate parser: syntax error
+SELECT array_none(ARRAY['>']::text[], 'x = >');
+ERROR:  predicate parser: syntax error
+SELECT array_any(ARRAY['>']::text[], 'x = >');
+ERROR:  predicate parser: syntax error

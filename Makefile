@@ -14,7 +14,16 @@ src/parser.tab.o \
 src/re2c_adapt.o \
 src/predicate.o
 
-REGRESS = agg_allanynone agg_arith agg_count_if agg_count agg_minmax agg_additional agg_predicate_additional
+REGRESS = agg_allanynone \
+agg_arith \
+agg_count_if \
+agg_count \
+agg_minmax \
+agg_additional \
+agg_predicate_additional \
+agg_big_arrays \
+agg_empty_arrays \
+
 # REGRESS = agg_predicate_additional
 REGRESS_OPTS = --inputdir=test --outputdir=test --load-extension=$(EXTENSION)
 ifdef USE_PGXS

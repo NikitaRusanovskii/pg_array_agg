@@ -1,0 +1,132 @@
+-- ARRAY_PRODUCT
+SELECT array_product(array_fill(13, ARRAY[134217727]));  -- переполнение numeric
+ERROR:  value overflows numeric format
+SELECT array_product(array_fill(1, ARRAY[134217727])); -- Нормальное выполнение -- без переполнения numeric
+ array_product 
+---------------
+             1
+(1 row)
+
+SELECT array_product(array_fill(13, ARRAY[134217728])); -- Переполнение. Обрабатывается PostgreSQL
+ERROR:  array size exceeds the maximum allowed (134217727)
+-- ARRAY_SUM
+SELECT array_sum(array_fill(13, ARRAY[134217727])); -- Нормальное выполнение
+ array_sum  
+------------
+ 1744830451
+(1 row)
+
+SELECT array_sum(array_fill(13, ARRAY[134217728])); -- Переполнение. Обрабатывается PostgreSQL
+ERROR:  array size exceeds the maximum allowed (134217727)
+-- ARRAY_AVG
+SELECT array_avg(array_fill(13, ARRAY[134217727])); -- Нормальное выполнение
+      array_avg      
+---------------------
+ 13.0000000000000000
+(1 row)
+
+SELECT array_avg(array_fill(13, ARRAY[134217728])); -- Переполнение. Обрабатывается PostgreSQL
+ERROR:  array size exceeds the maximum allowed (134217727)
+-- ARRAY_MAX
+SELECT array_max(array_fill(13, ARRAY[134217727])); -- Нормальное выполнение
+ array_max 
+-----------
+        13
+(1 row)
+
+SELECT array_max(array_fill(13, ARRAY[134217728])); -- Переполнение. Обрабатывается PostgreSQL
+ERROR:  array size exceeds the maximum allowed (134217727)
+-- ARRAY_MIN
+SELECT array_min(array_fill(13, ARRAY[134217727])); -- Нормальное выполнение
+ array_min 
+-----------
+        13
+(1 row)
+
+SELECT array_min(array_fill(13, ARRAY[134217728])); -- Переполнение. Обрабатывается PostgreSQL
+ERROR:  array size exceeds the maximum allowed (134217727)
+-- ARRAY_COUNT
+SELECT array_count(array_fill(13, ARRAY[134217727]), 13); -- Нормальное выполнение
+ array_count 
+-------------
+   134217727
+(1 row)
+
+SELECT array_count(array_fill(13, ARRAY[134217728]), 13); -- Переполнение. Обрабатывается PostgreSQL
+ERROR:  array size exceeds the maximum allowed (134217727)
+SELECT array_count(array_fill(13, ARRAY[134217727]), 12); -- Нормальное выполнение
+ array_count 
+-------------
+           0
+(1 row)
+
+SELECT array_count(array_fill(13, ARRAY[134217728]), 12); -- Переполнение. Обрабатывается PostgreSQL
+ERROR:  array size exceeds the maximum allowed (134217727)
+-- ARRAY_COUNT_IF
+SELECT array_count_if(array_fill(13, ARRAY[134217727]), 'x % 13 = 0'); -- Нормальное выполнение
+ array_count_if 
+----------------
+      134217727
+(1 row)
+
+SELECT array_count_if(array_fill(13, ARRAY[134217728]), 'x % 13 = 0'); -- Переполнение. Обрабатывается PostgreSQL
+ERROR:  array size exceeds the maximum allowed (134217727)
+SELECT array_count_if(array_fill(13, ARRAY[134217727]), 'x % 12 = 0'); -- Нормальное выполнение
+ array_count_if 
+----------------
+              0
+(1 row)
+
+SELECT array_count_if(array_fill(13, ARRAY[134217728]), 'x % 12 = 0'); -- Переполнение. Обрабатывается PostgreSQL
+ERROR:  array size exceeds the maximum allowed (134217727)
+-- ARRAY_ALL
+SELECT array_all(array_fill(13, ARRAY[134217727]), 'x % 13 = 0'); -- Нормальное выполнение
+ array_all 
+-----------
+ t
+(1 row)
+
+SELECT array_all(array_fill(13, ARRAY[134217728]), 'x % 13 = 0'); -- Переполнение. Обрабатывается PostgreSQL
+ERROR:  array size exceeds the maximum allowed (134217727)
+SELECT array_all(array_fill(13, ARRAY[134217727]), 'x % 12 = 0'); -- Нормальное выполнение
+ array_all 
+-----------
+ f
+(1 row)
+
+SELECT array_all(array_fill(13, ARRAY[134217728]), 'x % 12 = 0'); -- Переполнение. Обрабатывается PostgreSQL
+ERROR:  array size exceeds the maximum allowed (134217727)
+-- ARRAY_ANY
+SELECT array_any(array_fill(13, ARRAY[134217727]), 'x % 13 = 0'); -- Нормальное выполнение
+ array_any 
+-----------
+ t
+(1 row)
+
+SELECT array_any(array_fill(13, ARRAY[134217728]), 'x % 13 = 0'); -- Переполнение. Обрабатывается PostgreSQL
+ERROR:  array size exceeds the maximum allowed (134217727)
+SELECT array_any(array_fill(13, ARRAY[134217727]), 'x % 12 = 0'); -- Нормальное выполнение
+ array_any 
+-----------
+ f
+(1 row)
+
+SELECT array_any(array_fill(13, ARRAY[134217728]), 'x % 12 = 0'); -- Переполнение. Обрабатывается PostgreSQL
+ERROR:  array size exceeds the maximum allowed (134217727)
+-- ARRAY_NONE
+SELECT array_none(array_fill(13, ARRAY[134217727]), 'x % 13 = 0'); -- Нормальное выполнение
+ array_none 
+------------
+ f
+(1 row)
+
+SELECT array_none(array_fill(13, ARRAY[134217728]), 'x % 13 = 0'); -- Переполнение. Обрабатывается PostgreSQL
+ERROR:  array size exceeds the maximum allowed (134217727)
+SELECT array_none(array_fill(13, ARRAY[134217727]), 'x % 12 = 0'); -- Нормальное выполнение
+ array_none 
+------------
+ t
+(1 row)
+
+SELECT array_none(array_fill(13, ARRAY[134217728]), 'x % 12 = 0'); -- Переполнение. Обрабатывается PostgreSQL
+ERROR:  array size exceeds the maximum allowed (134217727)

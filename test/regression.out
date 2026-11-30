@@ -1,0 +1,95 @@
+# using postmaster on Unix socket, default port
+ok 1         - agg_allanynone                             34 ms
+ok 2         - agg_arith                               27550 ms
+ok 3         - agg_count_if                               16 ms
+ok 4         - agg_count                                  15 ms
+ok 5         - agg_minmax                                 15 ms
+ok 6         - agg_additional                         121941 ms
+ok 7         - agg_predicate_additional                   16 ms
+ok 8         - agg_big_arrays                         329542 ms
+# diff -U3 /home/admin/pg_array_agg/test/expected/agg_empty_arrays.out /home/admin/pg_array_agg/test/results/agg_empty_arrays.out
+# --- /home/admin/pg_array_agg/test/expected/agg_empty_arrays.out	2026-11-30 15:07:01.945243793 +0300
+# +++ /home/admin/pg_array_agg/test/results/agg_empty_arrays.out	2026-12-01 00:42:29.110710196 +0300
+# @@ -321,6 +321,30 @@
+#   f
+#  (1 row)
+#  
+# +SELECT array_count_if(ARRAY[NULL], 'x % 0 = 0');
+# + array_count_if 
+# +----------------
+# +              0
+# +(1 row)
+# +
+# +SELECT array_all(ARRAY[NULL], 'x % 0 = 0');
+# + array_all 
+# +-----------
+# + t
+# +(1 row)
+# +
+# +SELECT array_none(ARRAY[NULL], 'x % 0 = 0');
+# + array_none 
+# +------------
+# + t
+# +(1 row)
+# +
+# +SELECT array_any(ARRAY[NULL], 'x % 0 = 0');
+# + array_any 
+# +-----------
+# + f
+# +(1 row)
+# +
+#  SELECT array_count_if('{}'::int[], '0');
+#  ERROR:  predicate parser: syntax error
+#  SELECT array_all('{}'::int[], '0');
+# @@ -329,3 +353,51 @@
+#  ERROR:  predicate parser: syntax error
+#  SELECT array_any('{}'::int[], '0');
+#  ERROR:  predicate parser: syntax error
+# +SELECT array_count_if('{}'::int[], 'x % %');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_all('{}'::int[], 'x % %');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_none('{}'::int[], 'x % %');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_any('{}'::int[], 'x % %');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_count_if('{}'::int[], 'x % 3z');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_all('{}'::int[], 'x % 3z');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_none('{}'::int[], 'x % 3z');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_any('{}'::int[], 'x % 3z');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_count_if('{}'::int[], 'x % 3 = 3a');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_all('{}'::int[], 'x % 3 = >');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_none('{}'::int[], 'x % 3 = %');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_any('{}'::int[], 'x % x = x');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_count_if('{}'::int[], 'x % 3 = x');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_all('{}'::int[], 'x % 3 = x');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_none('{}'::int[], 'x % 3 = x');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_any('{}'::int[], 'x % 3 = x');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_count_if('{}'::int[], '3 % 3 = x');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_all('{}'::int[], '3 % 3 = x');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_none('{}'::int[], '3 % 3 = x');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_any('{}'::int[], '3 % 3 = x');
+# +ERROR:  predicate parser: syntax error
+# +SELECT array_count_if(ARRAY['>']::text[], 'x = >');
+# +ERROR:  predicate parser: syntax error
+# (diff output truncated and silencing output for further failing tests...)
+not ok 9     - agg_empty_arrays                           28 ms
+1..9
+# 1 of 9 tests failed.
+# The differences that caused some tests to fail can be viewed in the file "/home/admin/pg_array_agg/test/regression.diffs".
+# A copy of the test summary that you see above is saved in the file "/home/admin/pg_array_agg/test/regression.out".
